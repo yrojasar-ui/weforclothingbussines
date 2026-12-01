@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wefor. Explorá un catálogo piloto de ropa vintage, básicos y tendencias.">
+  <meta name="theme-color" content="#f5f2eb">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="preload" as="image" href="assets/editorial.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalogo.js" defer></script>
+  <title>Wefor — Catálogo piloto</title>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="wordmark" href="#inicio" aria-label="Wefor, inicio">wefor<span>.</span></a>
+      <nav aria-label="Navegación principal"><a href="#catalogo">Catálogo</a></nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <h1 id="titulo">Tu estilo.<br><span>Tus reglas.</span></h1>
+        <p class="intro">Del vintage a lo que se lleva hoy. Encontrá prendas que van con vos.</p>
+        <a class="primary" href="#catalogo">Explorar catálogo</a>
+      </div>
+      <img class="hero-photo" src="assets/editorial.webp" alt="Un modelo viste una camiseta holgada color café y pantalón cargo oscuro" width="1450" height="967" fetchpriority="high">
+    </section>
+    <section class="catalog wrap" id="catalogo" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <h2 id="catalog-title">Explorá la colección</h2>
+        <p>Catálogo piloto. Prendas y precios de ejemplo.</p>
+      </div>
+      <div class="toolbar">
+        <div class="style-filters" role="group" aria-label="Filtrar por estilo">
+          <button type="button" data-style="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-style="vintage" aria-pressed="false">Vintage</button>
+          <button type="button" data-style="basicos" aria-pressed="false">Básicos</button>
+          <button type="button" data-style="tendencias" aria-pressed="false">Tendencias</button>
+        </div>
+        <label class="type-filter">
+          <span class="sr-only">Tipo de prenda</span>
+          <select id="tipo">
+            <option value="todos">Todas las prendas</option>
+            <option value="camiseta">Camisetas</option>
+            <option value="pantalon">Pantalones</option>
+            <option value="sudadera">Sudaderas</option>
+          </select>
+        </label>
+      </div>
+      <p class="sr-only" id="resultados" role="status"></p>
+      <div id="productos" class="product-grid"></div>
+      <div id="sin-resultados" class="empty" hidden>
+        <p>No hay prendas para estos filtros.</p>
+        <button type="button" id="limpiar">Limpiar filtros</button>
+      </div>
+      <noscript><p>Activá JavaScript para explorar las prendas del catálogo.</p></noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#inicio" aria-label="Wefor, volver al inicio">wefor<span>.</span></a>
+      <a href="#inicio">Volver arriba</a>
+    </div>
+  </footer>
+  <dialog id="detalle" class="detail" aria-labelledby="detalle-nombre">
+    <div class="detail-content">
+      <form method="dialog" class="close-form">
+        <button type="submit" class="close" aria-label="Cerrar detalle" autofocus>×</button>
+      </form>
+      <img id="detalle-imagen" width="591" height="887" alt="">
+      <div class="detail-text">
+        <p class="kicker" id="detalle-estilo"></p>
+        <h2 id="detalle-nombre"></h2>
+        <p id="detalle-descripcion"></p>
+        <p class="detail-price" id="detalle-precio"></p>
+        <p class="sample-note">Prenda y precio de muestra.</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
