@@ -58,12 +58,17 @@ $imgRes = Invoke-WebRequest -Uri "http://localhost:8081/assets/washed-tee.webp" 
 Write-Output "GET /assets/washed-tee.webp -> $($imgRes.StatusCode) ($($imgRes.Headers['Content-Type']), $($imgRes.RawContentLength) bytes)"
 ```
 
-## Pruebas automatizadas (sin `.env` ni Docker)
-Las pruebas usan el perfil `test` (`src/test/resources/application-test.properties`) con configuración autónoma y corren sin necesitar `.env` ni PostgreSQL externo:
-```powershell
-.\mvnw.cmd -B test
-```
-*(En Linux/macOS: `./mvnw -B test`)*
+## Pruebas automatizadas (sin `.env`)
+Las pruebas suministran su propia configuración y no dependen de `.env` ni de datos previos:
+- **Solo pruebas unitarias de dominio y configuración (sin Docker)**:
+  ```powershell
+  .\mvnw.cmd -B test
+  ```
+- **Ciclo completo con pruebas de integración contra PostgreSQL 17 real vía Testcontainers**:
+  ```powershell
+  .\mvnw.cmd -B verify
+  ```
+*(En Linux/macOS: `./mvnw -B test` y `./mvnw -B verify`)*
 
 ## Detener los servicios
 - **Spring Boot**: presionar `Ctrl+C` en la terminal donde corre `spring-boot:run`.

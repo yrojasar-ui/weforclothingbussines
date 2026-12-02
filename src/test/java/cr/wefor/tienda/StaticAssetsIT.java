@@ -7,18 +7,32 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.client.RestClient;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
+@Testcontainers
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-@ActiveProfiles("test")
-class StaticAssetsIntegrationTest {
+class StaticAssetsIT {
+
+    @Container
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17.12-alpine");
+
+    @DynamicPropertySource
+    static void configurarDatasource(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", postgres::getJdbcUrl);
+        registry.add("spring.datasource.username", postgres::getUsername);
+        registry.add("spring.datasource.password", postgres::getPassword);
+    }
 
     @LocalServerPort
     private int port;
 
     @Test
-    void sirvePortadaYAssetOriginalCon200SinArchivoEnv() {
+    void sirvePortadaYAssetOriginalCon200ContraPostgresSinEnv() {
         RestClient client = RestClient.create("http://localhost:" + port);
 
         ResponseEntity<String> home = client.get()
