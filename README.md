@@ -58,6 +58,13 @@ $imgRes = Invoke-WebRequest -Uri "http://localhost:8081/assets/washed-tee.webp" 
 Write-Output "GET /assets/washed-tee.webp -> $($imgRes.StatusCode) ($($imgRes.Headers['Content-Type']), $($imgRes.RawContentLength) bytes)"
 ```
 
+## Contrato HTTP del catálogo (v1)
+La API pública de solo lectura expone dos endpoints con filtros simples y respuestas de error en `application/problem+json` (RFC 9457):
+- `GET /api/v1/catalogo/prendas` (filtros opcionales `estilo=vintage|basicos|tendencias` y `tipo=camiseta|pantalon|sudadera`, combinados con `AND`; orden fijo `orden_destacado`, `nombre`, `id` ascendentes).
+- `GET /api/v1/catalogo/prendas/{slug}` (detalle de prenda publicada; `slug` máximo 80 caracteres en minúsculas, dígitos y guiones simples).
+
+Ver el contrato completo, campos DTO y códigos de error en [docs/api-catalogo-v1.md](docs/api-catalogo-v1.md). Paginación, orden configurable y metadatos de filtros se incorporarán en una etapa posterior cuando haya un caso que los requiera.
+
 ## Pruebas automatizadas (sin `.env`)
 Las pruebas suministran su propia configuración y no dependen de `.env` ni de datos previos:
 - **Solo pruebas unitarias de dominio y configuración (sin Docker)**:
