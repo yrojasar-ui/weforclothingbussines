@@ -67,15 +67,29 @@ Ver el contrato completo, campos DTO y códigos de error en [docs/api-catalogo-v
 
 ## Pruebas automatizadas (sin `.env`)
 Las pruebas suministran su propia configuración y no dependen de `.env` ni de datos previos:
-- **Solo pruebas unitarias de dominio y configuración (sin Docker)**:
+- **Solo pruebas unitarias de dominio, servicio, MVC y configuración (sin Docker)**:
   ```powershell
   .\mvnw.cmd -B test
   ```
 - **Ciclo completo con pruebas de integración contra PostgreSQL 17 real vía Testcontainers**:
   ```powershell
-  .\mvnw.cmd -B verify
+  .\mvnw.cmd clean verify
   ```
-*(En Linux/macOS: `./mvnw -B test` y `./mvnw -B verify`)*
+*(En Linux/macOS: `./mvnw -B test` y `./mvnw clean verify` — `mvnw` está versionado con modo `100755` y fin de línea `LF`.)*
+
+## Entorno y compatibilidad verificada por plataforma
+- **Java verificado**: Eclipse Adoptium OpenJDK `21.0.12.1-LTS` (Windows 11, x64) mediante Maven Wrapper (`Apache Maven 3.9.16`).
+- **Windows PowerShell (verificado)**: `.\mvnw.cmd -v`, `.\mvnw.cmd clean verify`, `docker compose up -d --wait`, `.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"`, `docker compose down -v`.
+- **Linux / macOS**: `./mvnw` está configurado con bit ejecutable (`100755`) y `LF` en `.gitattributes`; la ejecución en un host Linux con Java 21 queda lista para validación en CI/revisor Linux.
+
+## Verificación aislada con base desechable (QA)
+Para levantar una base temporal sin tocar volúmenes existentes, usar un nombre de proyecto Compose dedicado (`-p`) y puertos libres en `.env`:
+```powershell
+docker compose -p wefor-qa-tmp up -d --wait
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+# Al finalizar, detener Spring Boot (Ctrl+C) y eliminar el contenedor y volumen desechable:
+docker compose -p wefor-qa-tmp down -v
+```
 
 ## Detener los servicios
 - **Spring Boot**: presionar `Ctrl+C` en la terminal donde corre `spring-boot:run`.
