@@ -51,10 +51,15 @@
         </label>
       </div>
       <p class="sr-only" id="resultados" role="status"></p>
+      <p id="cargando" class="status-message" hidden>Cargando prendas…</p>
       <div id="productos" class="product-grid"></div>
       <div id="sin-resultados" class="empty" hidden>
         <p>No hay prendas para estos filtros.</p>
         <button type="button" id="limpiar">Limpiar filtros</button>
+      </div>
+      <div id="error-catalogo" class="empty error-state" role="alert" hidden>
+        <p>No se pudo cargar el catálogo. Revisá tu conexión e intentá de nuevo.</p>
+        <button type="button" id="reintentar">Reintentar</button>
       </div>
       <noscript><p>Activá JavaScript para explorar las prendas del catálogo.</p></noscript>
     </section>
@@ -74,9 +79,14 @@
       <div class="detail-text">
         <p class="kicker" id="detalle-estilo"></p>
         <h2 id="detalle-nombre"></h2>
+        <p class="detail-status" id="detalle-cargando" hidden>Cargando detalle…</p>
         <p id="detalle-descripcion"></p>
         <p class="detail-price" id="detalle-precio"></p>
-        <p class="sample-note">Prenda y precio de muestra.</p>
+        <p class="sample-note" id="detalle-muestra" hidden>Prenda y precio de muestra.</p>
+        <div class="detail-error" id="detalle-error" role="alert" hidden>
+          <p>No se pudo cargar el detalle de esta prenda.</p>
+          <button type="button" id="reintentar-detalle">Reintentar</button>
+        </div>
       </div>
     </div>
   </dialog>

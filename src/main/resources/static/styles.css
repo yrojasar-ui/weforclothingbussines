@@ -45,10 +45,10 @@ img { display: block; max-width: 100%; }
 .catalog-heading p { margin: 0; line-height: 1.45; color: var(--muted); }
 .toolbar { display: flex; justify-content: space-between; gap: .9rem; flex-wrap: wrap; padding-bottom: 1.35rem; border-bottom: 1px solid var(--line); margin-bottom: 1.45rem; }
 .style-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
-.style-filters button, .type-filter select, .empty button {
+.style-filters button, .type-filter select, .empty button, .detail-error button {
   min-height: 2.75rem; background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 0; padding: .58rem .85rem; font-size: .9375rem; font-weight: 650;
 }
-.style-filters button:hover, .type-filter select:hover, .empty button:hover { border-color: var(--olive); }
+.style-filters button:hover, .type-filter select:hover, .empty button:hover, .detail-error button:hover { border-color: var(--olive); }
 .style-filters button[aria-pressed="true"] { background: var(--olive); border-color: var(--olive); color: white; }
 .type-filter { position: relative; display: inline-flex; }
 .type-filter::after { content: ""; position: absolute; right: .95rem; top: 50%; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
@@ -64,8 +64,9 @@ img { display: block; max-width: 100%; }
 .product-title { font-size: clamp(1.03rem, 1.55vw, 1.35rem); font-weight: 750; letter-spacing: -.035em; }
 .product-price { font-weight: 700; white-space: nowrap; }
 .product-color { grid-column: 1 / -1; color: var(--muted); font-size: .9375rem; }
-.empty { text-align: center; padding: 3.25rem 1rem; }
-.empty p { margin-top: 0; }
+.empty, .status-message { text-align: center; padding: 3.25rem 1rem; }
+.empty p, .status-message { margin-top: 0; }
+.status-message { margin-bottom: 0; color: var(--muted); }
 footer { background: var(--ink); color: var(--paper); }
 .footer-inner { min-height: 6.25rem; }
 footer .wordmark span { color: var(--accent); }
@@ -82,6 +83,9 @@ body:has(.detail[open]) { overflow: hidden; }
 .detail-text > p { line-height: 1.55; }
 .detail-price { font-size: 1.3rem; font-weight: 750; margin-bottom: .35rem; }
 .sample-note { margin: 0; color: var(--muted); }
+.detail-status { margin: .9rem 0; color: var(--muted); }
+.detail-error { margin-top: 1rem; }
+.detail-error p { margin: 0 0 .75rem; }
 .close-form { position: absolute; top: .65rem; right: .65rem; }
 .close { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); color: var(--ink); background: var(--paper); font-size: 1.65rem; line-height: 1; }
 
